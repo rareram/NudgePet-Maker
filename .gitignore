@@ -1,0 +1,8 @@
+# Local agent workspace and planning artifacts
+draft/
+
+# macOS / Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/

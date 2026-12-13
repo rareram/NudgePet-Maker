@@ -1,0 +1,57 @@
+{
+  "motion": "canine",
+  "frames": 16,
+  "fps": 12.0,
+  "sheetLayout": [
+    ["head", "body", "grip_paw"],
+    ["free_paw", "tail", ""]
+  ],
+  "zOrder": [
+    "tail",
+    "hind_leg_l",
+    "hind_leg_r",
+    "body",
+    "grip_paw",
+    "free_paw",
+    "head"
+  ],
+  "parts": {
+    "tail": {
+      "pos": [50.0, 166.0],
+      "anchor": [0.85, 0.85],
+      "targetWidth": 52,
+      "waveAxis": "y",
+      "rootSide": "right"
+    },
+    "body": {
+      "pos": [76.0, 138.0],
+      "anchor": [0.5, 0.35],
+      "targetWidth": 96
+    },
+    "grip_paw": {
+      "pos": [0.0, 62.0],
+      "anchor": [0.0, 0.5],
+      "targetWidth": 42
+    },
+    "free_paw": {
+      "pos": [108.0, 118.0],
+      "anchor": [0.2, 0.2],
+      "targetWidth": 34
+    },
+    "head": {
+      "pos": [84.0, 74.0],
+      "anchor": [0.5, 0.85],
+      "targetWidth": 96
+    }
+  },
+  "animation": {
+    "headDx": 2.0,
+    "headDy": 2.5,
+    "headDeg": 3.5,
+    "breathScale": 0.025,
+    "tailAmpPx": 10.0,
+    "tailWagDeg": 14.0,
+    "freePawDeg": 3.0,
+    "kickDeg": 9.0
+  }
+}

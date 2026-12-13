@@ -1,0 +1,25 @@
+{
+  "name": "Mochi",
+  "fps": 12,
+  "leftHideOffset": -23.0,
+  "rightHideOffset": 6.0,
+  "accessories": {
+    "enabled": true,
+    "hat": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "eyes": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "paw": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "itemOffsets": {}
+  },
+  "headTrack4x": [],
+  "snackEmoji": "🦴",
+  "sound": "Woof!"
+}
