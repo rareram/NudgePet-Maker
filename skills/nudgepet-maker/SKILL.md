@@ -1,6 +1,7 @@
 ---
 name: nudgepet-maker
-version: "0.1"
+version: "0.2"
+license: MIT
 description: Creates, validates, and packages custom .nudgepet desktop mascot bundles for NudgeLine (macOS) from user pet photos or original character descriptions. Use when the user asks to make a NudgeLine pet, convert a pet photo into a .nudgepet file, or validate/package PNG frames for NudgeLine.
 ---
 
@@ -22,7 +23,8 @@ NudgePet-Maker is built for users' own pets, self-avatars, objects, and original
 
 - **Canvas**: `160 x 232 px` (`@4x` RGBA transparent PNG). Max allowed per frame is `1024 x 1024 px`, but `160 x 232 px` is the native ratio (`40 x 58 pt` rendered).
 - **Modes (Standard vs. Freeform)**:
-  - **Standard Mode (`accessories.enabled: true`, default)**: Follow the hanging-pose anchor guidelines below so seasonal/event accessories (hats, glasses, flags/bouquets) align naturally.
+  - **Standard Mode (`accessories.enabled: true`, default)**: Follow the hanging-pose anchor guidelines below so 3-slot seasonal/event accessories (`hat`: `santaHat`, `gat`, `rubberDuck`, `miniSnowman`; `eyes`: `sunglasses`, `swirlGlasses`; `paw`: `nationalFlag` & paw props) align naturally. Rendering Z-Order is fixed as `eyes < hat < paw`, and NudgeLine applies 2D rigid-body rotation from `headTrack4x` so head and face accessories stay locked together.
+  - **Head Tilt & Angle Tuning**: Built-in pets tilt their heads about `+15°` clockwise. If a custom pet faces straight (`0°`) or tilts differently, set optional `angleDeg` (`-45 ~ +45°`) on `accessories.hat` / `eyes` / `paw` or `itemOffsets`, or adjust the **Angle** slider in NudgeLine's editor.
   - **Freeform Mode (`accessories.enabled: false`)**: For self-avatars, objects, or non-hanging designs where accessories are not needed. Pose/head/paw coordinate rules and `headTrack4x` are optional; keep the `160 x 232` transparent RGBA canvas, left-edge (`x = 0`) alignment, and all 5 security limits intact.
 - **Pose & Anchor (Standard Mode)**:
   - Facing right, gripping the left screen edge (`x = 0`).
@@ -139,5 +141,5 @@ Confirm all 5 security checks pass:
 ### Step 5. Deliver to User
 Give the user the `.nudgepet` file path (and `preview.png` if generated) and remind them:
 - Double-click the `.nudgepet` file (or drop it into **NudgeLine > Settings > Appearance > Add Custom Pet**).
-- Fine-tune Santa Hat, Rubber Duck, Mini Snowman, and Flag positions visually by dragging in the editor, then click **Add** (or **Export `.nudgepet`** to share).
+- Fine-tune headwear (`Santa Hat`, `Korean Gat`, `Rubber Duck`, `Mini Snowman`), eyewear (`Sunglasses`, `Swirl Glasses`), and paw (`Flag`) positions and angles visually in the editor (X / Y / Angle), then click **Add** (or **Export `.nudgepet`** to share).
 - **If NudgeLine is not installed yet**: let the user know they can install NudgeLine for macOS from the Mac App Store (search **NudgeLine**) or view project details at `https://github.com/rareram/NudgeLine`.

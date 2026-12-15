@@ -66,10 +66,14 @@ def inspect_png_bytes(data: bytes, label: str) -> tuple[int, int]:
 def parse_socket_point(raw: Any) -> dict[str, float]:
     if not isinstance(raw, dict):
         return {"x": 0.0, "y": 0.0}
-    return {
+    pt: dict[str, float] = {
         "x": clamp(raw.get("x", 0.0), -40.0, 40.0, 0.0),
         "y": clamp(raw.get("y", 0.0), -40.0, 40.0, 0.0),
     }
+    angle = clamp(raw.get("angleDeg", 0.0), -45.0, 45.0, 0.0)
+    if angle != 0.0:
+        pt["angleDeg"] = angle
+    return pt
 
 
 def build_package(frames_dir: pathlib.Path, config_path: pathlib.Path, output_path: pathlib.Path) -> None:
@@ -112,7 +116,7 @@ def build_package(frames_dir: pathlib.Path, config_path: pathlib.Path, output_pa
         if not key:
             continue
         pt = parse_socket_point(raw_pt)
-        if pt["x"] != 0.0 or pt["y"] != 0.0:
+        if pt["x"] != 0.0 or pt["y"] != 0.0 or pt.get("angleDeg", 0.0) != 0.0:
             clean_item_offsets[key] = pt
 
     accessories_obj: dict[str, Any] = {

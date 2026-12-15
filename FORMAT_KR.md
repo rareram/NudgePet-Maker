@@ -17,12 +17,14 @@
   "rightHideOffset": 6.0,
   "accessories": {
     "enabled": true,
-    "hat": { "x": -1.5, "y": 2.0 },
-    "eyes": { "x": 0.0, "y": 0.0 },
+    "hat": { "x": -1.5, "y": 2.0, "angleDeg": 0.0 },
+    "eyes": { "x": 0.0, "y": 0.0, "angleDeg": 0.0 },
     "paw": { "x": 5.0, "y": -1.0 },
     "itemOffsets": {
+      "gat": { "x": 0.0, "y": -4.0 },
       "rubberDuck": { "x": 0.0, "y": 6.0 },
-      "miniSnowman": { "x": 0.0, "y": 6.0 }
+      "miniSnowman": { "x": 0.0, "y": 6.0 },
+      "swirlGlasses": { "x": 0.0, "y": 0.0, "angleDeg": -5.0 }
     }
   },
   "headTrack4x": [
@@ -57,15 +59,19 @@
 
 앞으로 새 소품이 추가되어도 기존 커스텀 펫이 그대로 호환되도록 **슬롯 기준 + 소품별 개별 미세 오프셋** 2단 구조를 사용합니다.
 
-1. **슬롯 기준 좌표** (`hat`, `eyes`, `paw`, 각 `x/y` `-40.0 ~ 40.0` @4x):
-   - `hat`: 모자 계열(산타모자·노란 오리·작은 눈사람)의 공통 기준점.
-   - `eyes`: 향후 얼굴/안경 계열 소품용 예약 기준점.
-   - `paw`: 펫의 왼앞발(정면 기준 오른쪽 안쪽 발, 국기봉 손잡이) 기준점.
+1. **슬롯 기준 좌표 및 각도** (`hat`, `eyes`, `paw`, 각 `x/y`: `-40.0 ~ 40.0` @4x, 선택 `angleDeg`: `-45.0 ~ 45.0`도):
+   - `hat`: 모자 계열(`santaHat`, `gat`, `rubberDuck`, `miniSnowman`)의 공통 기준점.
+   - `eyes`: 얼굴/안경 계열(`sunglasses`, `swirlGlasses`)의 공통 기준점.
+   - `paw`: 펫의 왼앞발(정면 기준 오른쪽 안쪽 발, `nationalFlag` 국기 및 앞발 감성 소품) 기준점.
+   - `angleDeg`는 선택 필드이며 생략 시 `0.0`으로 해석됩니다(기존 v1 파일과 100% 하위 호환). 정면(`0°`) 포즈 펫에서 내장 `+15°` 기울기 소품을 수평으로 맞추고 싶을 때 `-15` 등으로 보정할 수 있습니다.
 2. **소품별 개별 미세 오프셋** (`itemOffsets`, 선택, 최대 32개 키):
-   - 키는 NudgeLine 소품 ID(`"rubberDuck"`, `"miniSnowman"` 등)를 사용합니다.
-   - 최종 위치는 `슬롯 기준 + itemOffsets[소품ID]`로 계산됩니다.
-   - `{ "x": 0, "y": 0 }`인 항목은 내보내기 시 자동으로 생략됩니다.
-3. **소품 전체 끄기 (`enabled: false`)**:
+   - 키는 NudgeLine 소품 ID(`"santaHat"`, `"gat"`, `"rubberDuck"`, `"miniSnowman"`, `"sunglasses"`, `"swirlGlasses"`, `"nationalFlag"`)를 사용합니다.
+   - 최종 변환은 `슬롯 기준 + itemOffsets[소품ID]`로 `x`, `y`, `angleDeg`가 각각 합산됩니다.
+   - `x == 0`, `y == 0`, `angleDeg == 0`인 항목은 내보내기 시 자동으로 생략됩니다.
+3. **렌더링 레이어(Z-Order) 및 강체 움직임 동기화**:
+   - 다중 소품 동시 착용 시 렌더링 순서는 항상 **얼굴(`eyes`) < 모자(`hat`) < 앞발(`paw`)** 순으로 고정되어 머리 소품이 얼굴 소품 위 레이어에 그려집니다.
+   - `headTrack4x`가 존재하면 NudgeLine이 얼굴 중심 피벗 기준 강체 2D 회전으로 모자와 얼굴 소품을 단일 강체처럼 동기화합니다.
+4. **소품 전체 끄기 (`enabled: false`)**:
    - 비율이 특이해 소품이 어울리지 않는 펫이라면 `"enabled": false`로 지정할 수 있습니다.
 
 ---

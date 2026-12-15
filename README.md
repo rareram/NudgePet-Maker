@@ -13,7 +13,7 @@ No coding or animation background is required. Everything runs locally on your M
 ### Step 1. Try the Official Sample First
 1. Download [`samples/sapsali_sample.nudgepet`](samples/sapsali_sample.nudgepet) (click the file on GitHub, then click the **Download raw file** button).
 2. Open **NudgeLine > Settings > Appearance > Add Custom Pet** (or simply double-click the `.nudgepet` file in Finder).
-3. Drag the file into the editor, try moving the accessories (Santa Hat, Rubber Duck, Mini Snowman, Flag), and click **Add**.
+3. Drag the file into the editor, try adjusting headwear (Santa Hat, Korean Gat, Rubber Duck, Mini Snowman), eyewear (Sunglasses, Swirl Glasses), and paw (Flag) positions and angles, then click **Add**.
 
 ### Step 2. Create Your Own Pet with AI
 Choose the path that fits your workflow:
@@ -41,7 +41,7 @@ To verify an existing `.nudgepet` file before importing or sharing:
 python3 scripts/pack_nudgepet.py --verify ./my_pet.nudgepet
 ```
 
-Then double-click `my_pet.nudgepet` (or drop it into **NudgeLine > Settings > Appearance > Add Custom Pet**). You can drag accessories directly onto your pet, set a treat emoji and speech bubble sound, adjust hide offsets, and click **Export `.nudgepet`** to share the polished file with friends.
+Then double-click `my_pet.nudgepet` (or drop it into **NudgeLine > Settings > Appearance > Add Custom Pet**). You can drag accessories and tune their angle directly on your pet, set a treat emoji and speech bubble sound, adjust hide offsets, and click **Export `.nudgepet`** to share the polished file with friends.
 
 ---
 
@@ -68,7 +68,7 @@ Then double-click `my_pet.nudgepet` (or drop it into **NudgeLine > Settings > Ap
 
 - **Keep the gripping paw still**: Your pet holds onto the left screen edge with its upper-left paw (`y ≈ 26.7%` from the top). Keeping that paw anchored prevents awkward floating when your pet hides behind the bezel.
 - **Start with 1 frame, then animate**: Even a single clean transparent PNG (`1` frame) works in NudgeLine. Once you like how it looks on your screen edge, expand to `8–16` frames for smooth motion.
-- **Tune accessories visually**: You do not need to guess exact pixel offsets in JSON. Leave offsets at `0`, import into NudgeLine, and drag the Santa Hat, Rubber Duck, Mini Snowman, or Flag directly onto your pet.
+- **Tune accessory positions and angles visually**: You do not need to guess exact pixel offsets or angles in JSON. Leave offsets at `0`, import into NudgeLine, and adjust headwear, eyewear, and paw accessories (X / Y / Angle, including tilt correction for straight-facing pets) directly in the editor.
 - **Go Freeform when accessories aren't needed**: Want a self-avatar, object, or custom pose without hats, glasses, or flags? Set `accessories.enabled` to `false` and design freely within the `160 x 232` transparent PNG canvas.
 - **Switch moods with Apple Shortcuts**: Export multiple lightweight `.nudgepet` states of the same character (e.g., focus, break, sleepy) and switch between them automatically using Apple Shortcuts based on Focus mode or time of day.
 
@@ -81,3 +81,11 @@ NudgePet-Maker and NudgeLine are creative tools built for **your own pets and or
 - Stick to photos of your own pet, self-avatars, or original designs you have copyright and portrait-right permission to use—that way you can enjoy and share your `.nudgepet` files with friends without legal worries.
 - Avoid third-party copyrighted/trademarked characters, unauthorized likenesses, or unlawful/harmful content; try creating an original design inspired by a similar vibe instead.
 - You are responsible for ensuring that any `.nudgepet` file you create or share respects applicable intellectual property and portrait rights.
+
+---
+
+## License
+
+- **Code, skill, prompts, templates, and documentation**: [MIT License](LICENSE) (`Copyright (c) 2026 rareram`).
+- **Your creations**: Any `.nudgepet` bundle you create with this toolkit belongs entirely to you—the MIT License does not apply to your own output.
+- **Official sample artwork (`samples/`)**: Provided for NudgeLine preview and pose reference; see [`samples/NOTICE.md`](samples/NOTICE.md) for commercial redistribution limits.

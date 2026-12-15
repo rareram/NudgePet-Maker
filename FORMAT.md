@@ -17,12 +17,14 @@
   "rightHideOffset": 6.0,
   "accessories": {
     "enabled": true,
-    "hat": { "x": -1.5, "y": 2.0 },
-    "eyes": { "x": 0.0, "y": 0.0 },
+    "hat": { "x": -1.5, "y": 2.0, "angleDeg": 0.0 },
+    "eyes": { "x": 0.0, "y": 0.0, "angleDeg": 0.0 },
     "paw": { "x": 5.0, "y": -1.0 },
     "itemOffsets": {
+      "gat": { "x": 0.0, "y": -4.0 },
       "rubberDuck": { "x": 0.0, "y": 6.0 },
-      "miniSnowman": { "x": 0.0, "y": 6.0 }
+      "miniSnowman": { "x": 0.0, "y": 6.0 },
+      "swirlGlasses": { "x": 0.0, "y": 0.0, "angleDeg": -5.0 }
     }
   },
   "headTrack4x": [
@@ -57,16 +59,20 @@
 
 NudgeLine uses a **two-tier coordinate system** so your pet stays compatible as new accessories are added:
 
-1. **Slot Base Sockets** (`hat`, `eyes`, `paw`, each `x/y` in `-40.0 ~ 40.0` @4x):
-   - `hat`: Base anchor for head accessories (Santa Hat, Rubber Duck, Mini Snowman).
-   - `eyes`: Reserved base anchor for face/eyewear accessories.
-   - `paw`: Base anchor for the pet's inner front paw (right side when facing forward, holding national flags).
+1. **Slot Base Sockets & Angle** (`hat`, `eyes`, `paw`, each `x/y` in `-40.0 ~ 40.0` @4x, optional `angleDeg` in `-45.0 ~ 45.0` degrees):
+   - `hat`: Base anchor for head accessories (`santaHat`, `gat`, `rubberDuck`, `miniSnowman`).
+   - `eyes`: Base anchor for face/eyewear accessories (`sunglasses`, `swirlGlasses`).
+   - `paw`: Base anchor for the pet's inner front paw (right side when facing forward, holding `nationalFlag` and paw props).
+   - `angleDeg` is optional and defaults to `0.0` (100% backward-compatible with existing v1 files). Use it when a straight-facing (`0°`) pet needs to counter the built-in `+15°` tilt of glasses or hats.
 2. **Per-Item Fine Offsets** (`itemOffsets`, optional dictionary up to 32 keys):
-   - Keys match NudgeLine accessory IDs such as `"rubberDuck"` or `"miniSnowman"`.
-   - Values (`x/y` in `-40.0 ~ 40.0`) are **added on top of the slot base socket**:
-     `finalOffset = slotBase + itemOffsets[itemId]`
-   - Entries with `{ "x": 0, "y": 0 }` are omitted automatically on export.
-3. **Global Disable (`enabled: false`)**:
+   - Keys match NudgeLine accessory IDs (`"santaHat"`, `"gat"`, `"rubberDuck"`, `"miniSnowman"`, `"sunglasses"`, `"swirlGlasses"`, `"nationalFlag"`).
+   - Values (`x/y` in `-40.0 ~ 40.0`, optional `angleDeg` in `-45.0 ~ 45.0`) are **added on top of the slot base socket**:
+     `finalTransform = slotBase + itemOffsets[itemId]`
+   - Entries with `x == 0`, `y == 0`, and `angleDeg == 0` are omitted automatically on export.
+3. **Rendering Layer Order (Z-Order) & Rigid-Body Sync**:
+   - Multi-slot rendering order is fixed as **Face (`eyes`) < Head (`hat`) < Paw (`paw`)**, ensuring headwear always sits above eyewear.
+   - When `headTrack4x` is present, NudgeLine applies 2D rigid-body rotation around the face pivot so both head and eyewear accessories stay locked to the animated head.
+4. **Global Disable (`enabled: false`)**:
    - Set `"enabled": false` if your custom pet has unusual proportions and should not wear accessories.
 
 ---
